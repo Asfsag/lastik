@@ -1,0 +1,33 @@
+﻿Ластик для Windows 1.0 - как пользоваться
+
+1. Запустите Ластик. Он просит права администратора: это нужно, чтобы убирать следы в Program Files, в реестре, службах и задачах.
+2. Вкладка "Программы": выберите программу в списке. Справа сразу видно, что она оставила (папки, ярлыки, записи реестра, службы).
+3. "Удалить программу": сначала запустится родной деинсталлятор программы (пройдите его окно). Потом Ластик сам найдёт оставшееся и покажет список. Проверьте его и нажмите "Убрать следы в Корзину".
+4. "Только убрать следы" - если программу уже удалили раньше или у неё нет деинсталлятора.
+5. Вкладка "Остатки": записи о программах, которых уже нет, пустые папки в Program Files, битые ярлыки, старые данные в AppData. Ничего не отмечено заранее: просмотрите список.
+6. Вкладка "Автозапуск": выключатель отключает запуск программы при входе, сама программа остаётся.
+
+Безопасность: файлы и папки уходят в Корзину, их можно вернуть. Записи реестра, службы и задачи в Корзину не попадают, поэтому перед удалением Ластик сохраняет их копию в %LOCALAPPDATA%\Lastik\Backups (реестр восстанавливается двойным щелчком по .reg). Системные папки Windows и общие ключи реестра Ластик не трогает.
+
+Если Windows пишет "Система Windows защитила ваш компьютер": нажмите "Подробнее", затем "Всё равно выполнить" (программа подписана сертификатом Индексона, но это не покупной сертификат).
+При ошибке на старте окно покажет текст; журнал: %TEMP%\lastik-error.log
+
+Разработано в Индексоне: https://index-on.ru
+
+----------------------------------------------------------------------
+
+Lastik for Windows 1.0 - how to use
+
+1. Start Lastik. It asks for administrator rights: they are needed to clean Program Files, the registry, services and scheduled tasks.
+2. "Apps" tab: pick a program. On the right you immediately see what it left behind (folders, shortcuts, registry entries, services).
+3. "Uninstall": the program's own uninstaller runs first (finish its window). Then Lastik finds what is left and shows a list. Review it and press "Move traces to Recycle Bin".
+4. "Remove traces only" - when the program was already uninstalled earlier or has no uninstaller.
+5. "Leftovers" tab: entries of programs that are gone, empty folders in Program Files, broken shortcuts, old data in AppData. Nothing is selected in advance: review the list.
+6. "Autostart" tab: the switch stops a program from starting at sign-in; the program itself stays.
+
+Safety: files and folders go to the Recycle Bin and can be restored. Registry entries, services and tasks cannot go there, so Lastik saves a copy first to %LOCALAPPDATA%\Lastik\Backups (double-click a .reg file to restore). Windows system folders and shared registry keys are never touched.
+
+If Windows says "Windows protected your PC": click "More info", then "Run anyway" (the app is signed with Indexon's certificate, which is not a purchased one).
+On a startup error the window shows the text; log: %TEMP%\lastik-error.log
+
+Made at Indexon: https://index-on.ru
