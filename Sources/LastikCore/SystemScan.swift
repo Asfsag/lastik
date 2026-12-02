@@ -65,6 +65,11 @@ public enum SystemScan {
             }
         }
         for r in roots { scan(URL(fileURLWithPath: r), depth: 0) }
+        // Служебная переменная для скриншотов: LASTIK_ONLY_APPS="Firefox,VLC" оставляет в списке только эти программы
+        if let only = ProcessInfo.processInfo.environment["LASTIK_ONLY_APPS"], !only.isEmpty {
+            let names = Set(only.split(separator: ",").map { String($0) })
+            result = result.filter { names.contains($0.name) }
+        }
         return result.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
