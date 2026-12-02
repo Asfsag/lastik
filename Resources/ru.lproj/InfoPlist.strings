@@ -1,0 +1,4 @@
+"CFBundleName" = "Ластик";
+"CFBundleDisplayName" = "Ластик";
+"NSHumanReadableCopyright" = "Сделано в Индексон · index-on.ru";
+"NSAppleEventsUsageDescription" = "Ластик показывает и меняет список программ, которые запускаются при входе в систему.";

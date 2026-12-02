@@ -1,0 +1,4 @@
+"CFBundleName" = "Lastik";
+"CFBundleDisplayName" = "Lastik";
+"NSHumanReadableCopyright" = "Made at Indexon · index-on.ru";
+"NSAppleEventsUsageDescription" = "Lastik shows and changes the list of apps that open at login.";

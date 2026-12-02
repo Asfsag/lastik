@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleLocalizations</key><array><string>en</string><string>ru</string></array>
+    <key>CFBundleExecutable</key><string>Lastik</string>
+    <key>CFBundleIdentifier</key><string>ru.nikita.lastik</string>
+    <key>CFBundleName</key><string>Lastik</string>
+    <key>CFBundleDisplayName</key><string>Lastik</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>NSHumanReadableCopyright</key><string>Made at Indexon · index-on.ru</string>
+    <key>CFBundleShortVersionString</key><string>VERSION_PLACEHOLDER</string>
+    <key>CFBundleVersion</key><string>VERSION_PLACEHOLDER</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+    <key>NSAppleEventsUsageDescription</key><string>Lastik shows and changes the list of apps that open at login.</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key><string>Application</string>
+            <key>CFBundleTypeRole</key><string>Viewer</string>
+            <key>LSHandlerRank</key><string>None</string>
+            <key>LSItemContentTypes</key><array><string>com.apple.application-bundle</string></array>
+        </dict>
+    </array>
+</dict>
+</plist>
