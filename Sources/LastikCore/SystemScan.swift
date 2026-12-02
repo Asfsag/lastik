@@ -326,6 +326,7 @@ public enum SystemScan {
     }
 
     public static func orphans(knownIDs: Set<String>) -> [Leftover] {
+        if Demo.on { return Demo.orphans() }
         // Все начала идентификаторов: "com.foo.bar" даёт "com.foo.bar" и "com.foo"
         var prefixes = Set<String>()
         for id in knownIDs {

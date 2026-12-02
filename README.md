@@ -16,6 +16,10 @@ Mac app (SwiftUI, macOS 14+) that removes programs **completely**. Dragging an a
 
 ![Lastik: traces of an app](docs/detail-en.png)
 
+![Lastik: leftovers of removed apps](docs/leftovers-en.png)
+
+![Lastik: autostart](docs/autostart-en.png)
+
 ## Install
 
 Download the source and build it (needs Xcode command line tools):
@@ -37,3 +41,5 @@ For complete results give the app **Full Disk Access** in System Settings, Priva
 | `Sources/lastik-cli` | small console tool for checking the engine (`list`, `scan`, `orphans`, `remove`) |
 
 Made at [Indexon](https://index-on.ru).
+
+*Screenshots use demo data.*

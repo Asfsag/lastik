@@ -44,6 +44,7 @@ public enum Autostart {
     // MARK: - Чтение
 
     public static func scan() -> AutostartResult {
+        if Demo.on { return Demo.autostart() }
         var res = AutostartResult()
         let uid = getuid()
         let userDisabled = disabledMap("gui/\(uid)")
