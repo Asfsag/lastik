@@ -56,7 +56,8 @@ function render() {
     <button class="tab ${S.tab === 'orphans' ? 'on' : ''}" data-tab="orphans">${t('Остатки', 'Leftovers')}</button>
     <button class="tab ${S.tab === 'auto' ? 'on' : ''}" data-tab="auto">${t('Автозапуск', 'Autostart')}</button></div></div>
   <div class="main">${S.tab === 'apps' ? appsView() : S.tab === 'orphans' ? orphView() : autoView()}</div>
-  <div class="foot"><span class="badge" id="badge"><i></i>${t('Разработано в Индексоне', 'Made at Indexon')} · index-on.ru</span></div>
+  <div class="foot"><span class="badge" id="badge"><i></i>${t('Разработано в Индексоне', 'Made at Indexon')} · index-on.ru</span>
+    <span class="lang"><button data-lang="ru" class="${RU ? 'on' : ''}">RU</button><button data-lang="en" class="${RU ? '' : 'on'}">EN</button></span></div>
   ${S.modal ? modalView() : ''}`;
   bind();
 }
@@ -162,6 +163,7 @@ function modalView() {
 function bind() {
   document.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => { S.tab = b.dataset.tab; S.banner = null; if (S.tab === 'auto' && !S.auto) loadAuto(); render(); });
   $('#badge').onclick = () => api.openUrl('https://index-on.ru');
+  document.querySelectorAll('[data-lang]').forEach((b) => b.onclick = () => { RU = b.dataset.lang === 'ru'; try { localStorage.setItem('lastik-lang', b.dataset.lang); } catch (e) {} document.documentElement.lang = RU ? 'ru' : 'en'; document.title = RU ? 'Ластик' : 'Lastik'; render(); });
   const q = $('#q'); if (q) q.oninput = () => { S.q = q.value; const p = q.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(p, p); };
   const so = $('#sort'); if (so) so.onchange = () => { S.sort = so.value; render(); };
   document.querySelectorAll('[data-app]').forEach((r) => r.onclick = () => selectApp(r.dataset.app));
@@ -248,7 +250,7 @@ async function scanOrphans() { S.orphScan = true; S.banner = null; S.orphChecked
 async function loadAuto() { S.autoLoad = true; render(); S.auto = await api.autostart(); S.autoLoad = false; render(); }
 
 (async () => {
-  const init = await api.init(); RU = init.ru; S.demo = init.demo; document.documentElement.lang = RU ? 'ru' : 'en'; document.title = RU ? 'Ластик' : 'Lastik';
+  const init = await api.init(); RU = init.ru; try { const sv = localStorage.getItem('lastik-lang'); if (sv) RU = sv === 'ru'; } catch (e) {} S.demo = init.demo; document.documentElement.lang = RU ? 'ru' : 'en'; document.title = RU ? 'Ластик' : 'Lastik';
   render();
   S.apps = await api.apps(); S.loading = false; render();
   if (init.snapApp) { const a = S.apps.find((x) => x.name === init.snapApp); if (a) await selectApp(a.id); }

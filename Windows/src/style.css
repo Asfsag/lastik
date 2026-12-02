@@ -10,8 +10,8 @@ button,input,select{font:inherit;color:inherit}
 .main{flex:1;display:flex;min-height:0}
 .side{width:300px;flex:none;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 .tools{display:flex;gap:8px;padding:12px}
-.search{flex:1;background:rgba(255,255,255,.07);border:0;border-radius:10px;padding:8px 12px;outline:none;user-select:text}
-.sel{background:rgba(255,255,255,.07);border:0;border-radius:10px;padding:7px 8px;cursor:pointer;outline:none}
+.search{flex:1;min-width:0;background:rgba(255,255,255,.07);border:0;border-radius:10px;padding:8px 12px;outline:none;user-select:text}
+.sel{max-width:118px;flex:none;background:rgba(255,255,255,.07);border:0;border-radius:10px;padding:7px 8px;cursor:pointer;outline:none}
 .sel option{background:#1d2026;color:#fff}
 .list{flex:1;overflow:auto;padding:0 8px 8px}
 .app{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:10px;cursor:pointer}
@@ -61,7 +61,10 @@ button,input,select{font:inherit;color:inherit}
 .spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--acc);border-radius:50%;animation:s .8s linear infinite;flex:none}
 @keyframes s{to{transform:rotate(360deg)}}
 .busy{display:flex;align-items:center;gap:12px;color:var(--dim);padding:26px 22px}
-.foot{border-top:1px solid var(--line);display:flex;justify-content:center;padding:7px}
+.foot{border-top:1px solid var(--line);display:flex;justify-content:center;padding:7px;position:relative}
+.lang{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;background:rgba(255,255,255,.06);border-radius:99px;padding:2px}
+.lang button{background:none;border:0;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600;color:var(--dim);cursor:pointer}
+.lang button.on{background:rgba(255,255,255,.14);color:var(--tx)}
 .badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:99px;padding:4px 13px;font-size:11px;font-weight:500;color:var(--dim);cursor:pointer}
 .badge i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
 .badge:hover{color:var(--tx)}

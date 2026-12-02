@@ -13,7 +13,10 @@ process.on('unhandledRejection', fatal);
 
 const DEMO = !!process.env.LASTIK_DEMO || process.platform !== 'win32';
 const be = DEMO ? require('./demo') : require('./backend');
-const ru = (process.env.LASTIK_LANG || app.getLocale() || 'en').toLowerCase().startsWith('ru');
+// Русский, если он есть среди языков системы (не только первым): так у русского пользователя с английским Windows всё равно будет русский.
+// Переключатель RU/EN внизу окна запоминает выбор.
+const langs = [process.env.LASTIK_LANG, app.getLocale()].concat(app.getPreferredSystemLanguages ? app.getPreferredSystemLanguages() : []).filter(Boolean);
+const ru = process.env.LASTIK_LANG ? process.env.LASTIK_LANG.toLowerCase().startsWith('ru') : langs.some((l) => /^ru/i.test(l));
 
 // Только один экземпляр
 if (!app.requestSingleInstanceLock()) { app.quit(); }
